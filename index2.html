@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Music Library</title>
+    <style>
+        
+        * {
+            margin: 0; 
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        
+        body {
+           
+            background: linear-gradient(180deg, #d0e7ff 0%, #ffffff 50%, #d0e7ff 100%);
+            background-attachment: fixed;
+            color: #1f2933;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(224, 242, 254, 0.9);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header img { height: 40px; border-radius: 5px; }
+
+        nav {
+            background: white;
+            padding: 15px 10%;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0369a1;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #1e3a8a; }
+
+        
+        main {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 30px;
+        }
+
+        .song-sections { flex: 2; } 
+        aside { flex: 1; }           
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section h2 { margin-bottom: 15px; color: #0369a1; }
+
+        .song {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: 0.2s;
+            border-radius: 8px;
+        }
+
+        .song:hover {
+            background: #e0f2fe;
+            color: #1e3a8a;
+            transform: translateX(10px);
+        }
+
+        .liked span {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .trending li {
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .trending li:hover { background: #e0f2fe; }
+
+       
+        .now-playing-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+        }
+
+        .now-playing-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background: #e5e7eb; 
+        }
+
+        
+        footer {
+            background: #e0f2fe;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #bae6fd;
+        }
+
+        .controls { font-size: 24px; cursor: pointer; letter-spacing: 15px; }
+
+        
+        @media (max-width: 800px) {
+            main { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Music Library</h1>
+    <img src="LOGO.png" alt="Logo" onerror="this.src='https://via.placeholder.com/40'">
+</header>
+
+<nav>
+    <a href="#all">All Songs</a>
+    <a href="#liked">Liked Songs</a>
+    <a href="#trending">Trending</a>
+</nav>
+
+<main>
+    <div class="song-sections">
+        <section class="section" id="all">
+            <h2>All Songs</h2>
+            <div class="song">Arjunar Villu – Ghilli</div>
+            <div class="song">Appadi Podu – Ghilli</div>
+            <div class="song">Vaathi Coming – Master</div>
+            <div class="song">Arabic Kuthu – Beast</div>
+            <div class="song">Jalabulajangu – Don</div>
+        </section>
+
+        <section class="section" id="liked">
+            <h2>Liked Songs</h2>
+            <div class="liked">
+                <span>Aathi – Kathi</span>
+                <span>Vazhithunaiye – Dragon</span>
+                <span>Selfie Pulla – Kathi</span>
+                <span>Manjanathi – Karnan</span>
+            </div>
+        </section>
+
+        <section class="section" id="trending">
+            <h2>Trending</h2>
+            <ol class="trending">
+                <li>Monica – Coolie (9.5/10)</li>
+                <li>Thalapathy Kacheri – Jana Nayagan (9.0/10)</li>
+                <li>Kannima – Retro (8.6/10)</li>
+            </ol>
+        </section>
+    </div>
+
+    <aside>
+        <div class="now-playing-card">
+            <h4 style="color:#94a3b8; font-size: 12px; margin-bottom: 10px;">NOW PLAYING</h4>
+            <img src="image.png" alt="Album Art" id="main-art" onerror="this.src='https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'">
+            <h3 id="current-title">Arjunar Villu</h3>
+            <p id="current-artist" style="color:#64748b;">Ghilli</p>
+        </div>
+    </aside>
+</main>
+
+<div style="height: 100px;"></div> <footer>
+    <div class="controls">⏮ ▶ ⏭</div>
+</footer>
+
+<script>
+    
+    const songElements = document.querySelectorAll('.song');
+    const titleDisp = document.getElementById('current-title');
+    const artistDisp = document.getElementById('current-artist');
+
+    songElements.forEach(item => {
+        item.addEventListener('click', () => {
+            
+            const info = item.innerText.split(' – ');
+            
+            if(info.length === 2) {
+                titleDisp.innerText = info[0];
+                artistDisp.innerText = info[1];
+                
+                
+                item.style.backgroundColor = "#dbeafe";
+                setTimeout(() => item.style.backgroundColor = "transparent", 300);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
